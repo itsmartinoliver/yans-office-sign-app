@@ -7,6 +7,7 @@
     <meta name="theme-color" content="#171b18" media="(prefers-color-scheme: dark)">
     <title>Yan's Office Sign</title>
     <script defer src="/__/firebase/13.5.1/firebase-app-compat.js"></script>
+    <script defer src="/__/firebase/13.5.1/firebase-auth-compat.js"></script>
     <script defer src="/__/firebase/13.5.1/firebase-firestore-compat.js"></script>
     <script defer src="/__/firebase/init.js?useEmulator=false"></script>
     <link rel="stylesheet" href="styles.css">
@@ -17,6 +18,31 @@
         <h1>Yan's Office</h1>
       </header>
 
+      <section class="auth-panel" aria-label="Sign in to update the office sign">
+        <form class="auth-form" id="sign-in-form">
+          <label class="auth-label" for="sign-in-email">Sign in with an email link</label>
+          <div class="auth-entry">
+            <input
+              class="auth-email"
+              id="sign-in-email"
+              type="email"
+              name="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            >
+            <button class="auth-button" id="sign-in-submit" type="submit">Email me a sign-in link</button>
+          </div>
+          <p class="auth-status" id="auth-status" role="status" aria-live="polite">
+            Sign in to update the sign. Anyone can still see its current state.
+          </p>
+        </form>
+        <div class="auth-session" id="auth-session" hidden>
+          <p class="auth-status" id="auth-session-message" role="status" aria-live="polite"></p>
+          <button class="auth-button" id="sign-out" type="button">Sign out</button>
+        </div>
+      </section>
+
       <section class="sign-controls" aria-label="Office sign controls">
         <div class="live-state" id="live-state" role="status" aria-live="polite">
           <span class="live-dot" aria-hidden="true"></span>
@@ -25,21 +51,21 @@
         <div class="state-list">
           <div class="state-option">
             <span class="current-arrow" aria-hidden="true">➜</span>
-            <button class="state-button" type="button" data-servo="0" data-text="IN" aria-pressed="false">
+            <button class="state-button" type="button" data-servo="0" data-text="IN" aria-pressed="false" disabled>
               IN
               <span class="button-icon" aria-hidden="true">🏠</span>
             </button>
           </div>
           <div class="state-option">
             <span class="current-arrow" aria-hidden="true">➜</span>
-            <button class="state-button" type="button" data-servo="90" data-text="IN LAB" aria-pressed="false">
+            <button class="state-button" type="button" data-servo="90" data-text="IN LAB" aria-pressed="false" disabled>
               IN LAB
               <span class="button-icon" aria-hidden="true">🧪</span>
             </button>
           </div>
           <div class="state-option">
             <span class="current-arrow" aria-hidden="true">➜</span>
-            <button class="state-button" type="button" data-servo="180" data-text="OUT" aria-pressed="false">
+            <button class="state-button" type="button" data-servo="180" data-text="OUT" aria-pressed="false" disabled>
               OUT
               <span class="button-icon" aria-hidden="true">🚪</span>
             </button>
