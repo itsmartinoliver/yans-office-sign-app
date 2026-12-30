@@ -63,34 +63,9 @@ main::after {
 }
 
 header,
-.sign-controls,
-.footer-note {
+.sign-controls {
   position: relative;
   z-index: 1;
-}
-
-.eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 18px;
-  color: #66705f;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.eyebrow-mark {
-  display: grid;
-  width: 25px;
-  height: 25px;
-  place-items: center;
-  border-radius: 8px;
-  background: #f9d278;
-  color: #61491c;
-  font-size: 0.9rem;
-  letter-spacing: 0;
 }
 
 h1 {
@@ -172,6 +147,9 @@ h1 span {
 
 .state-button {
   position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   min-height: 68px;
   padding: 16px 22px;
   border: 0;
@@ -187,12 +165,9 @@ h1 span {
   -webkit-tap-highlight-color: transparent;
 }
 
-.state-button::after {
-  position: absolute;
-  right: 20px;
-  content: "↗";
-  font-size: 1.1rem;
-  opacity: 0.75;
+.button-icon {
+  font-size: 1.55rem;
+  line-height: 1;
 }
 
 .state-button:hover:not(:disabled) {
@@ -249,19 +224,6 @@ h1 span {
   color: #a12e27;
 }
 
-.footer-note {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  margin: 26px 0 0 44px;
-  color: #8b887d;
-  font-size: 0.8rem;
-}
-
-.footer-note span {
-  color: #dc8c59;
-}
-
 @media (max-width: 420px) {
   body {
     padding: 14px;
@@ -273,6 +235,24 @@ h1 span {
 
   .state-button {
     min-height: 64px;
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    place-items: end center;
+    padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+  }
+
+  main {
+    display: flex;
+    min-height: calc(100svh - 28px - env(safe-area-inset-bottom));
+    flex-direction: column;
+  }
+
+  .sign-controls {
+    margin-top: auto;
+    padding-top: 32px;
   }
 }
 

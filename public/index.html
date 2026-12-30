@@ -13,12 +13,7 @@
   <body>
     <main>
       <header>
-        <div class="eyebrow">
-          <span class="eyebrow-mark" aria-hidden="true">✦</span>
-          Yan's little corner
-        </div>
         <h1>Yan's <span>Office Sign</span></h1>
-        <p class="intro">A quick little update for anyone stopping by.</p>
       </header>
 
       <section class="sign-controls" aria-label="Office sign controls">
@@ -29,21 +24,29 @@
         <div class="state-list">
           <div class="state-option">
             <span class="current-arrow" aria-hidden="true">➜</span>
-            <button class="state-button" type="button" data-servo="0" aria-pressed="false">IN</button>
+            <button class="state-button" type="button" data-servo="0" data-text="IN" aria-pressed="false">
+              IN
+              <span class="button-icon" aria-hidden="true">🏠</span>
+            </button>
           </div>
           <div class="state-option">
             <span class="current-arrow" aria-hidden="true">➜</span>
-            <button class="state-button" type="button" data-servo="90" aria-pressed="false">IN LAB</button>
+            <button class="state-button" type="button" data-servo="90" data-text="IN LAB" aria-pressed="false">
+              IN LAB
+              <span class="button-icon" aria-hidden="true">🧪</span>
+            </button>
           </div>
           <div class="state-option">
             <span class="current-arrow" aria-hidden="true">➜</span>
-            <button class="state-button" type="button" data-servo="180" aria-pressed="false">OUT</button>
+            <button class="state-button" type="button" data-servo="180" data-text="OUT" aria-pressed="false">
+              OUT
+              <span class="button-icon" aria-hidden="true">🚪</span>
+            </button>
           </div>
         </div>
         <p class="action-status" id="action-status" role="status" aria-live="polite"></p>
       </section>
 
-      <p class="footer-note"><span aria-hidden="true">✿</span> Thanks for stopping by!</p>
     </main>
 
     <script defer src="app.js"></script>

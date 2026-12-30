@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const showCurrentState = (data) => {
     const currentButton = buttons.find((button) =>
-      button.textContent.trim() === data.text &&
+      button.dataset.text === data.text &&
       button.dataset.servo === String(data.servo)
     );
 
@@ -51,7 +51,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setActionStatus('Updating the sign…');
 
       try {
-        const text = button.textContent.trim();
+        const text = button.dataset.text;
         await display.update({
           error: false,
           lastUpdate: firebase.firestore.FieldValue.serverTimestamp(),
