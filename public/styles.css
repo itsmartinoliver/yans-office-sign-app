@@ -1,8 +1,20 @@
 :root {
-  color-scheme: light;
+  color-scheme: light dark;
+  --page-background: #f8f5ed;
+  --page-text: #252c35;
+  --heading-accent: #427957;
+  --muted-text: #73776f;
+  --state-text: #586257;
+  --arrow-color: #29332d;
+  --focus-color: #29332d;
+  --current-ring: #f8f5ed;
+  --current-outline: #29332d;
+  --error-text: #a12e27;
+  --decoration-one: rgb(255 208 113 / 28%);
+  --decoration-two: rgb(107 188 156 / 22%);
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #252c35;
-  background: #f8f5ed;
+  color: var(--page-text);
+  background: var(--page-background);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -20,46 +32,15 @@ body {
   place-items: center;
   padding: 24px;
   background:
-    radial-gradient(circle at 12% 18%, rgb(255 208 113 / 28%) 0 5px, transparent 6px),
-    radial-gradient(circle at 88% 78%, rgb(107 188 156 / 22%) 0 7px, transparent 8px),
-    #f8f5ed;
+    radial-gradient(circle at 12% 18%, var(--decoration-one) 0 5px, transparent 6px),
+    radial-gradient(circle at 88% 78%, var(--decoration-two) 0 7px, transparent 8px),
+    var(--page-background);
   background-size: 42px 42px, 58px 58px, auto;
 }
 
 main {
-  position: relative;
   width: min(100%, 510px);
-  overflow: hidden;
   padding: clamp(24px, 7vw, 44px);
-  border: 1px solid #eee7d9;
-  border-radius: 28px;
-  background: #fffefa;
-  box-shadow:
-    0 28px 70px rgb(66 56 38 / 12%),
-    0 5px 14px rgb(66 56 38 / 6%);
-}
-
-main::before,
-main::after {
-  position: absolute;
-  z-index: 0;
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-
-main::before {
-  top: -88px;
-  right: -48px;
-  background: #ffe4a8;
-}
-
-main::after {
-  right: 28px;
-  bottom: -128px;
-  background: #d8efe1;
 }
 
 header,
@@ -79,12 +60,12 @@ h1 {
 
 h1 span {
   display: block;
-  color: #427957;
+  color: var(--heading-accent);
 }
 
 .intro {
   margin: 16px 0 0;
-  color: #73776f;
+  color: var(--muted-text);
   font-size: 1rem;
   line-height: 1.55;
 }
@@ -99,7 +80,7 @@ h1 span {
   align-items: center;
   gap: 9px;
   margin-bottom: 12px;
-  color: #586257;
+  color: var(--state-text);
   font-size: 0.88rem;
   font-weight: 650;
 }
@@ -131,7 +112,7 @@ h1 span {
 }
 
 .current-arrow {
-  color: #29332d;
+  color: var(--arrow-color);
   font-size: 1.8rem;
   font-weight: 900;
   line-height: 1;
@@ -180,7 +161,7 @@ h1 span {
 }
 
 .state-button:focus-visible {
-  outline: 3px solid #29332d;
+  outline: 3px solid var(--focus-color);
   outline-offset: 4px;
 }
 
@@ -207,30 +188,26 @@ h1 span {
 
 .state-option.is-current .state-button {
   box-shadow:
-    0 0 0 3px #fffefa,
-    0 0 0 6px #29332d,
+    0 0 0 3px var(--current-ring),
+    0 0 0 6px var(--current-outline),
     0 10px 20px rgb(41 51 45 / 16%);
 }
 
 .action-status {
   min-height: 1.5em;
   margin: 20px 0 0 44px;
-  color: #586257;
+  color: var(--state-text);
   font-size: 0.9rem;
   line-height: 1.5;
 }
 
 .action-status[data-error="true"] {
-  color: #a12e27;
+  color: var(--error-text);
 }
 
 @media (max-width: 420px) {
   body {
     padding: 14px;
-  }
-
-  main {
-    border-radius: 22px;
   }
 
   .state-button {
@@ -253,6 +230,23 @@ h1 span {
   .sign-controls {
     margin-top: auto;
     padding-top: 32px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-background: #171b18;
+    --page-text: #f2eee3;
+    --heading-accent: #91c99f;
+    --muted-text: #b5b6ad;
+    --state-text: #d0d5ca;
+    --arrow-color: #e1eadf;
+    --focus-color: #faf5e8;
+    --current-ring: #171b18;
+    --current-outline: #dfe9df;
+    --error-text: #ff9e92;
+    --decoration-one: rgb(243 201 94 / 12%);
+    --decoration-two: rgb(107 188 156 / 12%);
   }
 }
 
